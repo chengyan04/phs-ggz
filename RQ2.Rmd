@@ -15,16 +15,31 @@ This is an R Markdown document. Markdown is a simple formatting syntax for autho
 
 When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
 
-```{r cars}
-summary(cars)
+```{r A}
+TEAM <- read.xlsx(xlsxFile = here(".","TEAM_Clean.xlsx")) 
+A <- read.xlsx(xlsxFile = here(".","A_Clean.xlsx")) 
+P <- read.xlsx(xlsxFile = here(".","cleaned_P.xlsx")) 
+SE <- read.xlsx(xlsxFile = here(".","cleaned_SouthEast.xlsx")) 
+
+summary(A)
+Tabel1<-xtabs(~ PHYSICAL.C + WORSE.C, data = TEAM) #NO/YES numbers for TEAM dataset(region Z)
+Tabel2<-xtabs(~ MENTAL.C + WORSE.C, data = TEAM)
+prop.table(Tabel1) #prevalence prob for physical health issue 
+prop.table(Tabel2) #prevalence prob for mental health issue 
+#For regionA
+Tabel3 <- xtabs(~ PH.C + Belief, data = A)
+Tabel4 <- xtabs(~ MH.C + Belief, data = A)
+prop.table(Tabel3) #prevalence prob for physical health issue 
+prop.table(Tabel4) #prevalence prob for mental health issue 
+#For regionP
+Tabel5 <- xtabs(~ PH + Belief, data = P)
+Tabel6 <- xtabs(~ MH + Belief, data = P)
+prop.table(Tabel5) #prevalence prob for physical health issue 
+prop.table(Tabel6) #prevalence prob for mental health issue 
+#For southeast region
+Tabel7 <- xtabs(~ Physical + Belief, data = SE)
+Tabel8 <- xtabs(~ Mental + Belief, data = SE)
+prop.table(Tabel7) #prevalence prob for physical health issue 
+prop.table(Tabel8) #prevalence prob for mental health issue 
 ```
 
-## Including Plots
-
-You can also embed plots, for example:
-
-```{r pressure, echo=FALSE}
-plot(pressure)
-```
-
-Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
