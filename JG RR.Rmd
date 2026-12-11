@@ -1,5 +1,5 @@
 ---
-title: "JG RR"
+title: "JG RR RQ1"
 author: '1'
 date: "2026-12-11"
 output:
@@ -17,8 +17,27 @@ This is an R Markdown document. Markdown is a simple formatting syntax for autho
 
 When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
 
-```{r cars}
-summary(cars)
+```{r team data}
+library("openxlsx")
+library("here")
+A_clean <- read.xlsx(xlsxFile = here(".","A_Clean.xlsx")) 
+View(A_clean)
+model_A<-glm(Belief~PH, family = binomial,
+             data = A_clean)
+
+Team_clean <- read.xlsx(xlsxFile = here(".","TEAM_CLean.xlsx")) 
+Team_clean$WORSE.C<- as.factor(Team_clean$WORSE.C)
+MOD1.crude <- glm(WORSE.C ~ PHYSICAL.C, data = Team_clean,
+                  family = binomial(link =
+                                      "logit"))
+
+Team_clean$WORSE.C<- as.factor(Team_clean$WORSE.C)
+
+
+class(Team_clean$WORSE.C)
+
+summary(MOD1.crude)
+
 ```
 
 ## Including Plots

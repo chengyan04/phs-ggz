@@ -1,5 +1,5 @@
 ---
-title: "Data Analysis"
+title: "Data Analysis for P and SouthEast"
 author: "Gracia"
 date: "2026-12-11"
 output: html_document
@@ -9,22 +9,46 @@ output: html_document
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-## R Markdown
+## Clean P.xlsx
 
-This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+```{r}
+library("openxlsx")
+library("here")
+P.DATA <- read.xlsx(xlsxFile=here(".","P.xlsx"))
 
-When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+```
+```{r}
+MAP <- c("Current"="Y") 
+P.DATA$SMOKER <- MAP[P.DATA$Smoker] 
 
-```{r cars}
-summary(cars)
+P.DATA$SMOKER <- as.factor(P.DATA$SMOKER)
+P.DATA$PH <- as.factor(P.DATA$PH)
+P.DATA$MH <- as.factor(P.DATA$MH)
+P.DATA$Belief <- as.factor(P.DATA$Belief)                        
 ```
 
-## Including Plots
+## Clean SouthEast.xlsx
 
-You can also embed plots, for example:
-
-```{r pressure, echo=FALSE}
-plot(pressure)
+```{r}
+SE.DATA <- read.xlsx(xlsxFile=here(".","SouthEast.xlsx"))
 ```
 
-Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
+```{r}
+MAP <- c("Current"="Y") 
+SE.DATA$SMOKER <- MAP[SE.DATA$Smoker] 
+
+colnames(SE.DATA)[2] <- "Physical"
+SE.DATA$SMOKER <- as.factor(SE.DATA$SMOKER)
+SE.DATA$Physical <- as.factor(SE.DATA$Physical)
+SE.DATA$Mental <- as.factor(SE.DATA$Mental)
+SE.DATA$Belief <- as.factor(SE.DATA$Belief) 
+```
+
+```{r}
+write.xlsx(P.DATA, "cleaned_P.xlsx")
+```
+
+```{r}
+write.xlsx(SE.DATA, "cleaned_SouthEast.xlsx")
+```
+
