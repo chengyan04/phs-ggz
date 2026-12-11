@@ -1,0 +1,58 @@
+---
+title: "Q3"
+author: "Gracia"
+date: "2026-12-11"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+POP.DATA <- readRDS("POP.rds")
+A.DATA <- read.xlsx(xlsxFile=here(".","A_Clean.xlsx"))
+#B.DATA <- read.xlsx(xlsxFile=here(".","B_Clean.xlsx"))
+P.DATA <- read.xlsx(xlsxFile=here(".","cleaned_P.xlsx"))
+SE.DATA <- read.xlsx(xlsxFile=here(".","cleaned_SouthEast.xlsx"))
+TEAM.DATA <- read.xlsx(xlsxFile=here(".","TEAM_Clean.xlsx"))
+```
+
+```{r}
+xtabs(~ Region + Gender, data=POP.DATA)
+xtabs(~ Region + SES, data=POP.DATA)
+
+```
+
+```{r}
+A.region <- POP.DATA[POP.DATA$Region == "A", ]
+aggregate(Count ~ Region + Gender + AgeBand, mean, data=A.region)
+```
+# Mean number of patients by gender in A region in whole population
+
+```{r}
+tab0 <- aggregate(Count ~ Region + Gender, mean, data=A.region)
+```
+
+# Number of patients by gender in A data
+
+```{r}
+tab1 <- xtabs(~ Region + Gender, data=A.DATA)
+```
+
+# Proportion of patients in the A data
+
+```{r}
+tab1[1] / tab0[1,3]
+tab1[2] / tab0[2,3]
+tab1[3] / tab0[3,3]
+```
+
+# Repeat for B, P:
+
+```{r}
+P.region <- POP.DATA[POP.DATA$Region == "P", ]
+tab0P <- aggregate(Count ~ Region + Gender, mean, data=P.region)
+tab1P <- xtabs(~ Region + Gender, data=P.DATA)
+```
+
